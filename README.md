@@ -57,33 +57,35 @@ Never publish your personal:
 ## Installation
 
 1. Download or clone this repository.
-2. Copy the repository files into the `Duino-Coin_4.3_windows` root folder.
-3. Create your local settings file:
+2. Copy the `V2` folder into the official `Duino-Coin_4.3_windows` package root, alongside the miner folder and launcher EXE.
+3. Open the prefilled `V2\Setup_Settings.txt`. Edit only `username` and `mining_key`; leave the other rows in place.
+4. Connect the AVR boards and close all currently running AVR Miner instances.
+5. Run `V2\Start-AVR-Miner.bat`. After a successful first run, it creates `Start AVR Miner.lnk` in the package root for one-click updates and startup.
 
-```bat
-copy Setup_Settings.example.txt Setup_Settings.txt
-```
+If `Setup_Settings.txt` is missing, the launcher creates it from `Setup_Settings.example.txt` and stops so you can edit the username and mining key before running it again.
 
-4. Open `Setup_Settings.txt`.
-5. Replace `YOUR_DUINO_USERNAME` with your Duino-Coin username.
-6. Connect the AVR boards.
-7. Close all currently running AVR Miner instances.
-8. Run `Frissit_LGT8F328P_portok.bat`.
+**Legacy versions (before V2):** create `Setup_Settings.txt` by renaming `Setup_Settings.example.txt`. For those older versions, remove rows you do not want that updater to overwrite. Do not remove rows from the V2 settings file.
 
 ## Expected folder structure
 
 ```text
 Duino-Coin_4.3_windows\
-├── Frissit_LGT8F328P_portok.bat
-├── Update-DuinoPorts.ps1
-├── Setup_Settings.txt
+├── V2\
+│   ├── Start-AVR-Miner.bat
+│   ├── Create-AVR-Miner-Shortcut.ps1
+│   ├── Update-DuinoPorts.ps1
+│   ├── Setup_Settings.example.txt
+│   └── Setup_Settings.txt
 ├── Duino_AVR_Miner_restarter_v1_1.exe
+├── Start AVR Miner.lnk (created by the launcher)
 └── Duino-Coin AVR Miner 4.3\
-    ├── Settings.cfg
+    ├── Settings.cfg (created or updated by V2)
     └── Translations.json
 ```
 
-The folder can be moved to another location or drive. The BAT file uses its own location as the root folder and does not depend on a fixed Windows path.
+The `V2` folder can be moved with the package. `Settings.cfg` is created automatically if it does not exist; the official miner folder must already be present. The shortcut stores an absolute path, so if you move the package later, run `V2\Start-AVR-Miner.bat` once to refresh it.
+
+The shortcut uses the built-in Windows Command Prompt icon. It is a familiar system icon, not proof that a file is safe or officially endorsed.
 
 ## Configuration example
 
@@ -112,6 +114,8 @@ miner_exe=Duino_AVR_Miner_restarter_v1_1.exe
 - `periodic_report`: report interval in seconds;
 - `mining_key`: use `None` when the account has no mining key;
 - `miner_exe`: exact filename of the launcher to start.
+
+Enter the original mining key in `Setup_Settings.txt`, not a Base64 value. The updater Base64-encodes it when writing `Settings.cfg`, as expected by the AVR Miner. Base64 is reversible encoding, not encryption, so it does not protect the key from someone who can read the config file.
 
 If `mining_key` is empty, the updater writes:
 
@@ -228,19 +232,20 @@ This applies only to the launched PowerShell process and does not permanently mo
 
 ### Settings file not found
 
-Confirm that this file exists:
+The V2 updater creates `Settings.cfg` automatically. Confirm that the official miner folder exists beside `V2`:
 
 ```text
-Duino-Coin AVR Miner 4.3\Settings.cfg
+Duino-Coin AVR Miner 4.3\
 ```
 
-If it does not exist, start the official AVR Miner once and complete its initial configuration.
+You do not need to start the official AVR Miner just to create `Settings.cfg`.
 
 ## Project files
 
 - [Configuration template](Setup_Settings.example.txt)
 - [PowerShell updater](Update-DuinoPorts.ps1)
-- [Windows launcher](Frissit_LGT8F328P_portok.bat)
+- [Windows launcher](Start-AVR-Miner.bat)
+- [Shortcut helper](Create-AVR-Miner-Shortcut.ps1)
 - [Security policy](SECURITY.md)
 - [Contributing guide](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
@@ -304,33 +309,35 @@ Veröffentliche niemals:
 ## Installation
 
 1. Lade dieses Repository herunter oder klone es.
-2. Kopiere die Repository-Dateien in den Stammordner `Duino-Coin_4.3_windows`.
-3. Erstelle die lokale Einstellungsdatei:
+2. Kopiere den Ordner `V2` in den Stammordner des offiziellen Pakets `Duino-Coin_4.3_windows`, neben den Miner-Ordner und die Launcher-EXE.
+3. Öffne die vorausgefüllte Datei `V2\Setup_Settings.txt`. Ändere nur `username` und `mining_key`; die übrigen Zeilen müssen erhalten bleiben.
+4. Schließe die AVR-Boards an und beende alle laufenden AVR-Miner-Instanzen.
+5. Starte `V2\Start-AVR-Miner.bat`. Nach einem erfolgreichen ersten Start erstellt das Programm `Start AVR Miner.lnk` im Paket-Stammordner für künftige Ein-Klick-Starts.
 
-```bat
-copy Setup_Settings.example.txt Setup_Settings.txt
-```
+Falls `Setup_Settings.txt` fehlt, erstellt der Starter die Datei aus `Setup_Settings.example.txt` und beendet sich. Trage dann Benutzername und Mining Key ein und starte ihn erneut.
 
-4. Öffne `Setup_Settings.txt`.
-5. Ersetze `YOUR_DUINO_USERNAME` durch deinen Duino-Coin-Benutzernamen.
-6. Schließe die AVR-Boards an.
-7. Beende alle laufenden AVR-Miner-Instanzen.
-8. Starte `Frissit_LGT8F328P_portok.bat`.
+**Ältere Versionen (vor V2):** Benenne `Setup_Settings.example.txt` in `Setup_Settings.txt` um. Bei diesen älteren Versionen kannst du Zeilen entfernen, die der Updater nicht überschreiben soll. Entferne keine Zeilen aus der V2-Einstellungsdatei.
 
 ## Erwartete Ordnerstruktur
 
 ```text
 Duino-Coin_4.3_windows\
-├── Frissit_LGT8F328P_portok.bat
-├── Update-DuinoPorts.ps1
-├── Setup_Settings.txt
+├── V2\
+│   ├── Start-AVR-Miner.bat
+│   ├── Create-AVR-Miner-Shortcut.ps1
+│   ├── Update-DuinoPorts.ps1
+│   ├── Setup_Settings.example.txt
+│   └── Setup_Settings.txt
 ├── Duino_AVR_Miner_restarter_v1_1.exe
+├── Start AVR Miner.lnk (wird vom Starter erstellt)
 └── Duino-Coin AVR Miner 4.3\
-    ├── Settings.cfg
+    ├── Settings.cfg (wird von V2 erstellt oder aktualisiert)
     └── Translations.json
 ```
 
-Der Ordner kann an einen anderen Speicherort oder auf ein anderes Laufwerk verschoben werden. Die BAT-Datei verwendet ihren eigenen Speicherort als Stammordner und benötigt keinen fest eingetragenen Windows-Pfad.
+Der Ordner `V2` kann mit dem Paket verschoben werden. `Settings.cfg` wird bei Bedarf automatisch erstellt; der offizielle Miner-Ordner muss bereits vorhanden sein. Die Verknüpfung speichert einen absoluten Pfad. Wenn du das Paket später verschiebst, starte `V2\Start-AVR-Miner.bat` einmal, um sie zu aktualisieren.
+
+Die Verknüpfung verwendet das integrierte Windows-Eingabeaufforderungssymbol. Es ist ein bekanntes Windows-Symbol, aber kein Sicherheits- oder Echtheitsnachweis.
 
 ## Konfigurationsbeispiel
 
@@ -359,6 +366,8 @@ miner_exe=Duino_AVR_Miner_restarter_v1_1.exe
 - `periodic_report`: Berichtsintervall in Sekunden;
 - `mining_key`: verwende `None`, wenn das Konto keinen Mining Key besitzt;
 - `miner_exe`: exakter Dateiname des zu startenden Programms.
+
+Trage den ursprünglichen Mining Key in `Setup_Settings.txt` ein, keinen Base64-Wert. Das Programm codiert ihn beim Schreiben in `Settings.cfg` mit Base64, wie es der AVR Miner erwartet. Base64 ist eine umkehrbare Codierung und keine Verschlüsselung; sie schützt den Key nicht vor Personen, die die Konfigurationsdatei lesen können.
 
 Wenn `mining_key` leer ist, schreibt das Programm:
 
@@ -475,19 +484,20 @@ Diese Einstellung gilt nur für den gestarteten PowerShell-Prozess und ändert d
 
 ### Einstellungsdatei nicht gefunden
 
-Prüfe, ob diese Datei vorhanden ist:
+Der V2-Updater erstellt `Settings.cfg` automatisch. Prüfe, ob der offizielle Miner-Ordner neben `V2` vorhanden ist:
 
 ```text
-Duino-Coin AVR Miner 4.3\Settings.cfg
+Duino-Coin AVR Miner 4.3\
 ```
 
-Wenn die Datei fehlt, starte den offiziellen AVR Miner einmal und führe die Ersteinrichtung durch.
+Du musst den offiziellen AVR Miner nicht zuerst starten, um `Settings.cfg` zu erstellen.
 
 ## Projektdateien
 
 - [Konfigurationsvorlage](Setup_Settings.example.txt)
 - [PowerShell-Aktualisierung](Update-DuinoPorts.ps1)
-- [Windows-Starter](Frissit_LGT8F328P_portok.bat)
+- [Windows-Starter](Start-AVR-Miner.bat)
+- [Verknüpfungshilfe](Create-AVR-Miner-Shortcut.ps1)
 - [Sicherheitsrichtlinie](SECURITY.md)
 - [Leitfaden zur Mitarbeit](CONTRIBUTING.md)
 - [Änderungsprotokoll](CHANGELOG.md)
@@ -551,33 +561,35 @@ Soha ne töltsd fel nyilvánosan:
 ## Telepítés
 
 1. Töltsd le vagy klónozd ezt a repositoryt.
-2. Másold a repository fájljait a `Duino-Coin_4.3_windows` root mappába.
-3. Készítsd el a helyi beállítási fájlt:
+2. Másold a `V2` mappát a hivatalos `Duino-Coin_4.3_windows` csomag gyökérmappájába, a miner mappa és az indító EXE mellé.
+3. Nyisd meg az előre kitöltött `V2\Setup_Settings.txt` fájlt. Csak a `username` és a `mining_key` sorokat módosítsd; a többi sort hagyd meg.
+4. Csatlakoztasd az AVR paneleket, és zárd be az AVR Miner minden futó példányát.
+5. Indítsd el a `V2\Start-AVR-Miner.bat` fájlt. Az első sikeres futás után létrehozza a `Start AVR Miner.lnk` parancsikont a csomag gyökérmappájában, amellyel később egy kattintással frissíthetsz és indíthatsz.
 
-```bat
-copy Setup_Settings.example.txt Setup_Settings.txt
-```
+Ha a `Setup_Settings.txt` hiányzik, az indító létrehozza a `Setup_Settings.example.txt` fájlból, majd leáll. Add meg a felhasználónevet és a mining keyt, majd indítsd újra.
 
-4. Nyisd meg a `Setup_Settings.txt` fájlt.
-5. Cseréld le a `YOUR_DUINO_USERNAME` értéket a Duino-Coin felhasználónevedre.
-6. Csatlakoztasd az AVR paneleket.
-7. Zárd be az AVR Miner minden futó példányát.
-8. Indítsd el a `Frissit_LGT8F328P_portok.bat` fájlt.
+**Régebbi verziók (V2 előtti):** Nevezd át a `Setup_Settings.example.txt` fájlt `Setup_Settings.txt` névre. A régebbi verzióknál töröld azokat a sorokat, amelyeket nem szeretnél felülíratni. A V2 beállítási fájlból ne törölj sorokat.
 
 ## Elvárt mappaszerkezet
 
 ```text
 Duino-Coin_4.3_windows\
-├── Frissit_LGT8F328P_portok.bat
-├── Update-DuinoPorts.ps1
-├── Setup_Settings.txt
+├── V2\
+│   ├── Start-AVR-Miner.bat
+│   ├── Create-AVR-Miner-Shortcut.ps1
+│   ├── Update-DuinoPorts.ps1
+│   ├── Setup_Settings.example.txt
+│   └── Setup_Settings.txt
 ├── Duino_AVR_Miner_restarter_v1_1.exe
+├── Start AVR Miner.lnk (az indító hozza létre)
 └── Duino-Coin AVR Miner 4.3\
-    ├── Settings.cfg
+    ├── Settings.cfg (a V2 hozza létre vagy frissíti)
     └── Translations.json
 ```
 
-A teljes mappa szabadon áthelyezhető másik könyvtárba vagy meghajtóra. A BAT fájl mindig a saját helyét használja root mappaként, ezért nincs benne rögzített helyi Windows-elérési út.
+A `V2` mappa a csomaggal együtt áthelyezhető. A `Settings.cfg` szükség esetén automatikusan létrejön; a hivatalos miner mappának már léteznie kell. A parancsikon abszolút elérési utat tárol; ha később áthelyezed a csomagot, futtasd egyszer a `V2\Start-AVR-Miner.bat` fájlt a parancsikon frissítéséhez.
+
+A parancsikon a Windows beépített Parancssor ikonját használja. Ez egy ismert Windows-ikon, de nem bizonyítja a fájl biztonságosságát vagy hivatalos eredetét.
 
 ## Konfigurációs példa
 
@@ -606,6 +618,8 @@ miner_exe=Duino_AVR_Miner_restarter_v1_1.exe
 - `periodic_report`: időszakos jelentés gyakorisága másodpercben;
 - `mining_key`: ha nincs mining key, az értéke `None`;
 - `miner_exe`: az elindítandó program pontos fájlneve.
+
+Az eredeti mining keyt írd a `Setup_Settings.txt` fájlba, ne Base64-értéket. A frissítő Base64-kódolással írja a `Settings.cfg` fájlba, ahogyan azt az AVR Miner elvárja. A Base64 visszafordítható kódolás, nem titkosítás, ezért nem védi meg a kulcsot attól, aki el tudja olvasni a konfigurációs fájlt.
 
 Ha a `mining_key` értéke üres, a program ezt írja a konfigurációba:
 
@@ -703,19 +717,20 @@ Ez csak az elindított PowerShell-folyamatra vonatkozik, és nem módosítja tar
 
 ### Nem található a Settings.cfg
 
-Ellenőrizd, hogy létezik-e ez a fájl:
+A V2 frissítő automatikusan létrehozza a `Settings.cfg` fájlt. Ellenőrizd, hogy a hivatalos miner mappa a `V2` mellett található-e:
 
 ```text
-Duino-Coin AVR Miner 4.3\Settings.cfg
+Duino-Coin AVR Miner 4.3\
 ```
 
-Ha nem létezik, indítsd el egyszer a hivatalos AVR Minert, és végezd el az első beállítást.
+Nem kell először elindítanod a hivatalos AVR Minert a `Settings.cfg` létrehozásához.
 
 ## Projektfájlok
 
 - Setup_Settings.example.txt
 - Update-DuinoPorts.ps1
-- Frissit_LGT8F328P_portok.bat
+- Start-AVR-Miner.bat
+- Create-AVR-Miner-Shortcut.ps1
 - SECURITY.md
 - CONTRIBUTING.md
 - [Változásnapló](CHANGELOG.md)

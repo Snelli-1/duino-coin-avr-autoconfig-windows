@@ -11,7 +11,8 @@ if ([string]::IsNullOrWhiteSpace($SetupFile)) {
     $SetupFile = Join-Path -Path $PSScriptRoot -ChildPath 'Setup_Settings.txt'
 }
 if ([string]::IsNullOrWhiteSpace($MinerDir)) {
-    $MinerDir = Join-Path -Path $PSScriptRoot -ChildPath 'Duino-Coin AVR Miner 4.3'
+    $packageRoot = Split-Path -Path $PSScriptRoot -Parent
+    $MinerDir = Join-Path -Path $packageRoot -ChildPath 'Duino-Coin AVR Miner 4.3'
 }
 
 function Fail([string]$Message, [int]$Code) {
@@ -40,6 +41,9 @@ function Read-Setup([string]$Path) {
         $values['miner_exe'] = 'Duino_AVR_Miner_restarter_v1_1.exe'
     }
     if ([string]::IsNullOrWhiteSpace($values.username)) { Fail 'A username nem lehet ures.' 23 }
+    if ($values.username -ieq 'YOUR_DUINO_USERNAME') {
+        Fail 'Replace YOUR_DUINO_USERNAME in Setup_Settings.txt with your Duino-Coin username.' 23
+    }
     if ($values.donate -notmatch '^[0-5]$') { Fail 'A donate erteke 0 es 5 kozotti egesz szam legyen.' 24 }
     foreach ($key in @('debug','discord_presence')) {
         if ($values[$key] -notin @('y','n')) { Fail "A $key erteke y vagy n legyen." 25 }
@@ -147,7 +151,11 @@ if (-not (Test-Path -LiteralPath $MinerDir -PathType Container)) {
     Fail "A miner mappa nem talalhato: $MinerDir" 10
 }
 $settings = Read-Setup $SetupFile
-if ([string]::IsNullOrWhiteSpace($settings.mining_key)) { $settings.mining_key = 'None' }
+if ([string]::IsNullOrWhiteSpace($settings.mining_key) -or $settings.mining_key -ieq 'None') {
+    $miningKey = 'None'
+} else {
+    $miningKey = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($settings.mining_key))
+}
 $ports = @(Get-CandidatePorts)
 if ($ports.Count -eq 0) {
     Fail 'A Windows nem listazott egyetlen aktiv soros portot sem. Ellenorizd az Eszkozkezelot es az USB-illesztoprogramokat.' 12
@@ -169,7 +177,7 @@ $config = @(
     "avr_timeout = $($settings.avr_timeout)"
     "discord_presence = $($settings.discord_presence)"
     "periodic_report = $($settings.periodic_report)"
-    "mining_key = $($settings.mining_key)"
+    "mining_key = $miningKey"
 ) -join $newLine
 $config += $newLine
 

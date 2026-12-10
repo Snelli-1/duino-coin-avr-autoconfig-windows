@@ -1,4 +1,5 @@
-# Masold ezt a fajlt Setup_Settings.txt neven, majd szerkeszd.
+# V2: szerkeszd csak a username es mining_key sorokat; a tobbit a program kezeli.
+# Regi verzional masold at Setup_Settings.txt neven.
 username=YOUR_DUINO_USERNAME
 donate=1
 language=english
@@ -7,5 +8,6 @@ soc_timeout=10
 avr_timeout=10
 discord_presence=y
 periodic_report=300
+# Az eredeti mining keyt add meg; a frissito Base64-kodolja a Settings.cfg fajlhoz.
 mining_key=None
 miner_exe=Duino_AVR_Miner_restarter_v1_1.exe
