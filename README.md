@@ -57,7 +57,7 @@ Never publish your personal:
 ## Installation
 
 1. Download or clone this repository.
-2. Copy the `V2` folder into the official `Duino-Coin_4.3_windows` package root, alongside the miner folder and launcher EXE.
+2. Create a folder named `V2` in the official `Duino-Coin_4.3_windows` package root and copy the contents of this repository folder into it, alongside the miner folder and launcher EXE.
 3. Open the prefilled `V2\Setup_Settings.txt`. Edit only `username` and `mining_key`; leave the other rows in place.
 4. Connect the AVR boards and close all currently running AVR Miner instances.
 5. Run `V2\Start-AVR-Miner.bat`. After a successful first run, it creates `Start AVR Miner.lnk` in the package root for one-click updates and startup.
@@ -116,6 +116,8 @@ miner_exe=Duino_AVR_Miner_restarter_v1_1.exe
 - `miner_exe`: exact filename of the launcher to start.
 
 Enter the original mining key in `Setup_Settings.txt`, not a Base64 value. The updater Base64-encodes it when writing `Settings.cfg`, as expected by the AVR Miner. Base64 is reversible encoding, not encryption, so it does not protect the key from someone who can read the config file.
+
+The generated `Settings.cfg` is UTF-8 without a BOM and uses Windows CRLF (`\r\n`) on every line, including the final line.
 
 If `mining_key` is empty, the updater writes:
 
@@ -309,7 +311,7 @@ Veröffentliche niemals:
 ## Installation
 
 1. Lade dieses Repository herunter oder klone es.
-2. Kopiere den Ordner `V2` in den Stammordner des offiziellen Pakets `Duino-Coin_4.3_windows`, neben den Miner-Ordner und die Launcher-EXE.
+2. Erstelle im Stammordner des offiziellen Pakets `Duino-Coin_4.3_windows` einen Ordner namens `V2` und kopiere den Inhalt dieses Repository-Ordners hinein, neben den Miner-Ordner und die Launcher-EXE.
 3. Öffne die vorausgefüllte Datei `V2\Setup_Settings.txt`. Ändere nur `username` und `mining_key`; die übrigen Zeilen müssen erhalten bleiben.
 4. Schließe die AVR-Boards an und beende alle laufenden AVR-Miner-Instanzen.
 5. Starte `V2\Start-AVR-Miner.bat`. Nach einem erfolgreichen ersten Start erstellt das Programm `Start AVR Miner.lnk` im Paket-Stammordner für künftige Ein-Klick-Starts.
@@ -368,6 +370,8 @@ miner_exe=Duino_AVR_Miner_restarter_v1_1.exe
 - `miner_exe`: exakter Dateiname des zu startenden Programms.
 
 Trage den ursprünglichen Mining Key in `Setup_Settings.txt` ein, keinen Base64-Wert. Das Programm codiert ihn beim Schreiben in `Settings.cfg` mit Base64, wie es der AVR Miner erwartet. Base64 ist eine umkehrbare Codierung und keine Verschlüsselung; sie schützt den Key nicht vor Personen, die die Konfigurationsdatei lesen können.
+
+Die erzeugte `Settings.cfg` ist UTF-8 ohne BOM und verwendet in jeder Zeile Windows-CRLF (`\r\n`), auch am Dateiende.
 
 Wenn `mining_key` leer ist, schreibt das Programm:
 
@@ -561,7 +565,7 @@ Soha ne töltsd fel nyilvánosan:
 ## Telepítés
 
 1. Töltsd le vagy klónozd ezt a repositoryt.
-2. Másold a `V2` mappát a hivatalos `Duino-Coin_4.3_windows` csomag gyökérmappájába, a miner mappa és az indító EXE mellé.
+2. Hozz létre egy `V2` nevű mappát a hivatalos `Duino-Coin_4.3_windows` csomag gyökérmappájában, majd másold bele ennek a repository-mappának a tartalmát, a miner mappa és az indító EXE mellé.
 3. Nyisd meg az előre kitöltött `V2\Setup_Settings.txt` fájlt. Csak a `username` és a `mining_key` sorokat módosítsd; a többi sort hagyd meg.
 4. Csatlakoztasd az AVR paneleket, és zárd be az AVR Miner minden futó példányát.
 5. Indítsd el a `V2\Start-AVR-Miner.bat` fájlt. Az első sikeres futás után létrehozza a `Start AVR Miner.lnk` parancsikont a csomag gyökérmappájában, amellyel később egy kattintással frissíthetsz és indíthatsz.
@@ -620,6 +624,8 @@ miner_exe=Duino_AVR_Miner_restarter_v1_1.exe
 - `miner_exe`: az elindítandó program pontos fájlneve.
 
 Az eredeti mining keyt írd a `Setup_Settings.txt` fájlba, ne Base64-értéket. A frissítő Base64-kódolással írja a `Settings.cfg` fájlba, ahogyan azt az AVR Miner elvárja. A Base64 visszafordítható kódolás, nem titkosítás, ezért nem védi meg a kulcsot attól, aki el tudja olvasni a konfigurációs fájlt.
+
+A létrehozott `Settings.cfg` BOM nélküli UTF-8, minden sora Windows CRLF (`\r\n`) lezárást kap, az utolsó sor is.
 
 Ha a `mining_key` értéke üres, a program ezt írja a konfigurációba:
 
