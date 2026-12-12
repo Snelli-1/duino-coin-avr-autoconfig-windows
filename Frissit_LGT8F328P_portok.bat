@@ -18,14 +18,15 @@ if not exist "%SETUP_FILE%" (
   pause
   exit /b 31
 )
-if not exist "%MINER_DIR%\Settings.cfg" (
-  echo HIBA: Nem talalhato: "%MINER_DIR%\Settings.cfg"
+if not exist "%MINER_DIR%\" (
+  echo HIBA: Nem talalhato a miner mappa: "%MINER_DIR%"
   echo.
   echo Elvart szerkezet:
   echo   [ROOT]\Frissit_LGT8F328P_portok.bat
   echo   [ROOT]\Update-DuinoPorts.ps1
   echo   [ROOT]\Setup_Settings.txt
-  echo   [ROOT]\Duino-Coin AVR Miner 4.3\Settings.cfg
+  echo   [ROOT]\Duino-Coin AVR Miner 4.3\
+  echo A Settings.cfg fajlt a frissito hozza letre.
   pause
   exit /b 32
 )
@@ -34,7 +35,7 @@ powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%PS_SCRIPT%" -M
 set "RC=%ERRORLEVEL%"
 
 echo.
-if "%RC%"=="0" echo KESZ: A Settings.cfg dinamikusan frissult.
+if "%RC%"=="0" echo KESZ: A Settings.cfg frissult; a kulcs es a CRLF formatum ellenorizve.
 if not "%RC%"=="0" echo HIBA: A frissites nem sikerult. Hibakod: %RC%
 pause
 exit /b %RC%
