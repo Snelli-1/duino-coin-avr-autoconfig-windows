@@ -186,6 +186,28 @@ for ($i = 0; $i -lt $ports.Count; $i++) {
     Write-Host ("  {0} = {1}  {2}" -f ($i + 1), $ports[$i].Port, $ports[$i].Name)
 }
 
+function Assert-GeneratedSettingsFormat([string]$Path, [string]$ExpectedKey, [string]$RawKey) {
+    $bytes = [System.IO.File]::ReadAllBytes($Path)
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+        throw 'A Settings.cfg file nem tartalmazhat UTF-8 BOM-ot.'
+    }
+    $encoding = New-Object System.Text.UTF8Encoding($false, $true)
+    $text = $encoding.GetString($bytes)
+    if ([regex]::IsMatch($text, '(?<!\r)\n|\r(?!\n)') -or -not $text.EndsWith("`r`n")) {
+        throw 'A Settings.cfg minden soranak CRLF-fel kell vegzodnie, a fajlvegi sort is beleertve.'
+    }
+    $keyLines = @($text -split "`r`n" | Where-Object { $_ -match '^mining_key\s*=' })
+    if ($keyLines.Count -ne 1 -or $keyLines[0] -cne "mining_key = $ExpectedKey") {
+        throw 'A Settings.cfg mining_key sora nem egyezik az elvart ertekkel.'
+    }
+    if ([string]::IsNullOrWhiteSpace($RawKey) -or $RawKey -ieq 'None') {
+        if ($ExpectedKey -cne 'None') { throw 'Ures mining_key eseten az elvart ertek None.' }
+    } else {
+        $encodedKey = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($RawKey))
+        if ($ExpectedKey -cne $encodedKey) { throw 'A mining_key nem a nyers kulcs vart Base64-kodja.' }
+    }
+}
+
 $backupPath = $null
 if (Test-Path -LiteralPath $configPath -PathType Leaf) {
     $stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
@@ -195,6 +217,7 @@ if (Test-Path -LiteralPath $configPath -PathType Leaf) {
 $tempPath = "$configPath.tmp"
 try {
     [System.IO.File]::WriteAllText($tempPath, $config, (New-Object System.Text.UTF8Encoding($false)))
+    Assert-GeneratedSettingsFormat -Path $tempPath -ExpectedKey $miningKey -RawKey $settings.mining_key
     Move-Item -LiteralPath $tempPath -Destination $configPath -Force
 } catch {
     if (Test-Path -LiteralPath $tempPath) { Remove-Item -LiteralPath $tempPath -Force }
@@ -205,6 +228,7 @@ try {
 Write-Host "Portok:      $portList" -ForegroundColor Green
 Write-Host "Identifier:  $identifiers" -ForegroundColor Green
 Write-Host "Felhasznalo: $($settings.username)" -ForegroundColor Green
+Write-Host 'Settings.cfg format: Base64 key, UTF-8 BOM nelkul, CRLF ellenorizve.' -ForegroundColor Green
 if ($backupPath) { Write-Host "Mentes: $backupPath" -ForegroundColor DarkGray }
 
 $rootDir = Split-Path -Path $MinerDir -Parent

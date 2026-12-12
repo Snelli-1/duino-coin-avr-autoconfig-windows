@@ -59,7 +59,7 @@ if "%RC%"=="0" (
 )
 
 echo.
-if "%RC%"=="0" echo KESZ: A Settings.cfg dinamikusan frissult.
+if "%RC%"=="0" echo KESZ: A Settings.cfg frissult; a kulcs es a CRLF formatum ellenorizve.
 if not "%RC%"=="0" echo HIBA: A frissites nem sikerult. Hibakod: %RC%
 pause
 exit /b %RC%
